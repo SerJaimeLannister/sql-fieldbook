@@ -2,6 +2,8 @@
 
 A local SQL workbench and lesson reader for **SQLite**, **PostgreSQL**, and **MariaDB**. Practice on the same small library dataset in three real database engines, or bring your own exercises.
 
+![SQL Fieldbook showing a JOIN lesson, its query, and results](docs/workbench.png)
+
 ## Start reading
 
 Requires Node.js **24.10 or later**.
