@@ -11,11 +11,10 @@ Requires Node.js **24.10 or later**.
 ```sh
 git clone https://github.com/SerJaimeLannister/sql-fieldbook.git
 cd sql-fieldbook
-npm ci
-npm start
+./run.sh
 ```
 
-Open **http://127.0.0.1:4173**. SQLite works immediately without an extra install. Click **Load sample data**, choose a chapter, then **Put example in editor**. Run it with **Ctrl/⌘ + Enter**. Click a table to preview up to 100 rows, or export the displayed query results as CSV.
+The launcher installs npm dependencies on first run. Open **http://127.0.0.1:4173**. SQLite needs no separate database install. Click **Load sample data**, choose a chapter, then **Put example in editor**. Run it with **Ctrl/⌘ + Enter**. Click a table to preview up to 100 rows, or export the displayed query results as CSV. If you don't have a POSIX shell, use `npm ci` followed by `npm start`.
 
 ## Add the other engines
 
