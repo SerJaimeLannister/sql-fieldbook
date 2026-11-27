@@ -1,0 +1,35 @@
+name: Test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: practice
+          POSTGRES_DB: practice
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 15
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_ROOT_PASSWORD: practice-root
+          MARIADB_DATABASE: practice
+          MARIADB_USER: learner
+          MARIADB_PASSWORD: practice
+        ports:
+          - 3306:3306
+        options: --health-cmd "healthcheck.sh --connect --innodb_initialized" --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      FIELDBOOK_POSTGRES_URL: postgres://postgres:practice@127.0.0.1:5432/practice
+      FIELDBOOK_MARIADB_URL: mysql://learner:practice@127.0.0.1:3306/practice
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Fieldbook</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div><p class="label">LOCAL DATABASE WORKBENCH</p><h1>SQL Fieldbook<span>.</span></h1></div>
+    <label class="engine">Engine <select id="engine"><option value="sqlite">SQLite</option><option value="postgres">PostgreSQL · MiniPG</option><option value="mariadb">MariaDB</option></select></label>
+  </header>
+  <main>
+    <aside>
+      <section aria-labelledby="guide-title">
+        <h2 class="label" id="guide-title">01 / FIELD GUIDE</h2>
+        <select id="books" aria-label="Choose a book"></select>
+        <nav id="chapters" aria-label="Chapters"></nav>
+        <div class="actions"><button id="prompt">Copy AI prompt</button><button id="import">Import book</button></div>
+      </section>
+      <section aria-labelledby="data-title">
+        <p class="label">02 / DATABASE</p>
+        <div class="bar"><h2 id="data-title">Tables &amp; views</h2><button id="refresh">Refresh</button></div>
+        <p id="schema-status" role="status"></p>
+        <ul id="tables"></ul>
+        <button id="seed">Load sample data</button>
+      </section>
+    </aside>
+    <div class="workspace">
+      <section class="lesson">
+        <p class="label" id="book-title"></p>
+        <h2 id="chapter-title"></h2>
+        <div id="lesson-body"></div>
+        <button id="example">Put example in editor</button>
+      </section>
+      <section class="query">
+        <div class="bar"><label class="label" for="sql">SQL EDITOR</label><span class="hint">One statement · Ctrl/⌘ + Enter</span></div>
+        <textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off">SELECT 1 AS ready;</textarea>
+        <div class="bar"><p id="status" role="status">Ready.</p><button class="primary" id="run">Run SQL ↵</button></div>
+      </section>
+      <section class="results">
+        <div class="bar"><h2 class="label">RESULTS</h2><button id="csv" disabled>Export CSV</button></div>
+        <div id="output" tabindex="0" aria-label="Query results"><p class="hint">Run a query to see its results here.</p></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form method="dialog" class="bar"><h2 id="dialog-title"></h2><button aria-label="Close dialog">Close</button></form>
+    <p id="dialog-help"></p>
+    <input type="file" id="file" accept=".json,application/json" aria-label="Open a JSON book file">
+    <textarea id="book-text" aria-label="Book JSON or AI prompt" spellcheck="false"></textarea>
+    <div class="bar"><p role="status" id="dialog-status"></p><button class="primary" id="dialog-action"></button></div>
+  </dialog>
+  <footer>Three engines. One notebook. <span>Keep experiments in a disposable database.</span></footer>
+</body>
+</html>

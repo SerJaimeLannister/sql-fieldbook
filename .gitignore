@@ -1,0 +1,4 @@
+node_modules/
+.fieldbook/
+.env
+.DS_Store
